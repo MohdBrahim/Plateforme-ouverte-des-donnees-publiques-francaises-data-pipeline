@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: raw
+    database: afd
+    schema: public
+    tables:
+      - name: afd_projects
+        description: "Raw AFD project data (2020–2025) in francophone countries"
+        columns:
+          - name: project_id
+            description: "Unique AFD project identifier"
+            tests:
+              - unique
+              - not_null
+          - name: country
+            description: "Recipient country"
+          - name: sector
+            description: "Main development sector"
+          - name: status
+            description: "Project lifecycle status"
+          - name: total_commitment_eur
+            description: "Total financial commitment (EUR)"
+          - name: sdg_focus
+            description: "Array of targeted SDGs (e.g., SDG13)"

@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: stg_afd_projects
+    description: "Cleaned staging layer for AFD projects"
+    columns:
+      - name: project_id
+        tests:
+          - unique
+          - not_null
+    
+  - name: fct_afd_active_projects
+    description: "Active & approved AFD projects (2020–2025), filtered for operational use"
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: ['project_id']
+    columns:
+      - name: project_id
+        tests:
+          - relationships:
+              to: ref('stg_afd_projects')
+              field: project_id

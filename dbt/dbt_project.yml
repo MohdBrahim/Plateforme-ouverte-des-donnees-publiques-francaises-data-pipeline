@@ -1,0 +1,20 @@
+# dbt_project.yml
+name: 'afd_francophonies_projects'
+profile: 'afd_francophonies_projects'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+config-version: 2
+
+# Default schema for models
+models:
+  +schema: analytics  # ← all models go to analytics.*, not public.*
